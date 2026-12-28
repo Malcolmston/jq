@@ -43,6 +43,11 @@ renamed, removed, or given a different signature.
 - **Object key order** is not preserved: values are `map[string]any`, keys are
   marshalled sorted, and `keys_unsorted` is therefore identical to `keys`. The
   contract explicitly allows this.
+- **Empty generators.** `last(empty)` produces no output, as in
+  [jq 1.8](https://github.com/jqlang/jq/releases/tag/jq-1.8.0). Collecting
+  it with `[last(empty)]` gives `[]`, whereas jq 1.7.1 gives `[null]`.
+  This is different from `[last(null)]`: a generator emitting one null
+  value produces `[null]` in both versions and in this package.
 - **Number literals** are `float64` throughout. jq 1.7 preserves the original
   text of numbers that pass through a program unchanged; this port does not.
 - **Strict JSON input.** `Unmarshal` rejects the non-standard `nan`, `NaN`, and
