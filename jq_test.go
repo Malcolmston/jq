@@ -131,6 +131,8 @@ func TestGeneratorsAndControlFlow(t *testing.T) {
 		{`[limit(0; 1,2)]`, `null`, `[]`},
 		{`[first(range(10))]`, `null`, `[0]`},
 		{`[last(range(3))]`, `null`, `[2]`},
+		{`[last(empty)]`, `null`, `[]`},
+		{`[last(null)]`, `null`, `[null]`},
 		{`[first(empty)]`, `null`, `[]`},
 		{`[while(. < 20; . * 2)]`, `1`, `[1,2,4,8,16]`},
 		{`until(. > 20; . * 2)`, `1`, `32`},

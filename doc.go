@@ -87,6 +87,7 @@
 // # Known differences from upstream jq
 //
 //   - Object key order is not preserved (Go maps are unordered).
+//   - As in jq 1.8, last(empty) emits no values. In jq 1.7.1 it emits null.
 //   - Numbers are float64 throughout; jq 1.7 preserves the literal text of
 //     numbers that pass through a program unchanged, and this port does not.
 //   - JSON input must be strict: the non-standard nan, NaN and Infinity
